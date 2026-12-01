@@ -280,10 +280,9 @@
       ${renderTopbarGuest()}
       <div class="app-scroll">
         <div class="alert-card danger" style="flex-direction:column;align-items:stretch;gap:10px;margin-top:12px;">
-          <div style="font-size:15px;font-weight:700;">MySQL Not Running in XAMPP</div>
+          <div style="font-size:15px;font-weight:700;">Database Connection Error</div>
           <div style="font-size:13px;color:var(--ink-secondary);">
-            Open <strong>XAMPP Control Panel</strong> and click <strong>Start</strong> next to <strong>MySQL</strong>.
-            MoMo Manager will automatically create the database and tables on your next refresh.
+            Could not connect to MySQL. Check your <strong>.env</strong> database credentials (host, database name, user, password), or ensure MySQL is started if running locally on XAMPP.
           </div>
           <div class="sub-surface" style="background:#ffffff;font-size:12px;color:var(--pastel-red-ink);">
             ${esc(cfg.dbError)}

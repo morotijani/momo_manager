@@ -64,7 +64,7 @@ final class Database
 
         $host = (string) Config::get('DB_HOST', '127.0.0.1');
         $port = (string) Config::get('DB_PORT', '3306');
-        $dbName = preg_replace('/[^a-zA-Z0-9_]/', '', (string) Config::get('DB_NAME', 'momo_manager')) ?: 'momo_manager';
+        $dbName = preg_replace('/[^a-zA-Z0-9_-]/', '', (string) Config::get('DB_NAME', 'momo_manager')) ?: 'momo_manager';
         $user = (string) Config::get('DB_USER', 'root');
         $pass = (string) Config::get('DB_PASS', '');
 
@@ -72,7 +72,7 @@ final class Database
             PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
             PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
             PDO::ATTR_EMULATE_PREPARES => false,
-            PDO::ATTR_TIMEOUT => 4,
+            PDO::ATTR_TIMEOUT => 10,
         ];
 
         try {
